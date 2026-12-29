@@ -1,17 +1,21 @@
-import { env } from "cloudflare:workers";
+function requiredEnv(name: string) {
+  const value = process.env[name];
+  if (!value) {
+    throw new Error(`Missing ${name}`);
+  }
+  return value;
+}
 
 export function getAuthGoogleId() {
-  return env.AUTH_GOOGLE_ID;
+  return requiredEnv("AUTH_GOOGLE_ID");
 }
 
 export function getAuthGoogleSecret() {
-  return env.AUTH_GOOGLE_SECRET;
+  return requiredEnv("AUTH_GOOGLE_SECRET");
 }
 
 export function getAuthSecret() {
-  return env.AUTH_SECRET;
+  return requiredEnv("AUTH_SECRET");
 }
 
-export function getImagesBucket() {
-  return env.IMAGES_BUCKET;
-}
+export { getImagesBucket } from "@/lib/r2";

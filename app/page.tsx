@@ -12,7 +12,7 @@ export default async function HomePage() {
   }
 
   const headerStore = await headers();
-  const host = headerStore.get("x-forwarded-host") ?? headerStore.get("host") ?? "localhost:5173";
+  const host = headerStore.get("x-forwarded-host") ?? headerStore.get("host") ?? "localhost:3000";
   const protocol = headerStore.get("x-forwarded-proto") ?? "http";
   const origin = `${protocol}://${host}`;
 
@@ -40,7 +40,7 @@ export default async function HomePage() {
           <h1 className="text-4xl font-semibold">Image portal</h1>
           <p className="mt-3 max-w-2xl text-base leading-7 text-[#A1A1A1]">
             Upload a JPEG, PNG, WebP, or GIF image to Cloudflare R2 and copy the URL immediately.
-            The expiry date is optional. Leave it blank and the image will be reused.
+            The expiry date is optional. Leave it blank and the image will be reused. If you set a date, the image expires at midnight.
           </p>
         </div>
         <Gallery images={images} email={session.email} />

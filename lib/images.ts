@@ -22,7 +22,10 @@ export function parseExpiry(value: FormDataEntryValue | null) {
     return null;
   }
 
-  const expiresAt = new Date(value);
+  const trimmed = value.trim();
+  const expiresAt = /^\d{4}-\d{2}-\d{2}$/.test(trimmed)
+    ? new Date(`${trimmed}T00:00:00`)
+    : new Date(trimmed);
   if (Number.isNaN(expiresAt.getTime())) {
     return "invalid";
   }

@@ -52,7 +52,7 @@ export async function POST(request: Request) {
 
   const expiry = parseExpiry(formData.get("expiresAt"));
   if (expiry === "invalid") {
-    return Response.json({ error: "Enter a valid expiry date and time." }, { status: 400 });
+    return Response.json({ error: "Enter a valid expiry date." }, { status: 400 });
   }
   if (expiry === "past") {
     return Response.json({ error: "The expiry date must be in the future." }, { status: 400 });

@@ -95,15 +95,15 @@ export function Gallery({
           className="mt-3 block w-full text-sm text-[#F4F4F4] file:mr-3 file:rounded-full file:border-0 file:bg-[#F4F4F4] file:px-4 file:py-2 file:text-sm file:font-medium file:text-[#0B0B0B]"
         />
         <label className="mt-5 block text-sm font-medium" htmlFor="expiresAt">
-          Expiry date and time (optional)
+          Expiry date (optional)
         </label>
         <p className="mt-2 text-sm leading-6 text-[#A1A1A1]">
-          Leave this blank and the image will be reused. If you set a date, the image URL stops working after that time.
+          Leave this blank and the image will be reused. If you set a date, the image URL stops working at midnight on that date.
         </p>
         <input
           id="expiresAt"
           name="expiresAt"
-          type="datetime-local"
+          type="date"
           className="mt-3 block w-full rounded-xl border border-[#2C2C2C] bg-[#0B0B0B] px-3 py-2 text-sm text-[#F4F4F4] [color-scheme:dark]"
         />
         <button
