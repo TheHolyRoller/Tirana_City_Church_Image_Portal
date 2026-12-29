@@ -40,7 +40,7 @@ export default async function HomePage() {
           <h1 className="text-4xl font-semibold">Image portal</h1>
           <p className="mt-3 max-w-2xl text-base leading-7 text-[#A1A1A1]">
             Upload a JPEG, PNG, WebP, or GIF image to Cloudflare R2 and copy the URL immediately.
-            You can also set an optional expiry date.
+            The expiry date is optional. Leave it blank and the image will be reused.
           </p>
         </div>
         <Gallery images={images} email={session.email} />

@@ -95,10 +95,10 @@ export function Gallery({
           className="mt-3 block w-full text-sm text-[#F4F4F4] file:mr-3 file:rounded-full file:border-0 file:bg-[#F4F4F4] file:px-4 file:py-2 file:text-sm file:font-medium file:text-[#0B0B0B]"
         />
         <label className="mt-5 block text-sm font-medium" htmlFor="expiresAt">
-          Expiry date and time
+          Expiry date and time (optional)
         </label>
         <p className="mt-2 text-sm leading-6 text-[#A1A1A1]">
-          Optional. After this time the image URL stops working.
+          Leave this blank and the image will be reused. If you set a date, the image URL stops working after that time.
         </p>
         <input
           id="expiresAt"
@@ -148,7 +148,7 @@ export function Gallery({
                 <p className="text-xs text-[#A1A1A1]">
                   {image.expiresAt
                     ? `Expires ${new Date(image.expiresAt).toLocaleString()}`
-                    : "No expiry date"}
+                    : "No expiry date. Image will be reused."}
                 </p>
                 <button
                   type="button"
